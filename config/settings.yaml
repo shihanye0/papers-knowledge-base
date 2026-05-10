@@ -1,0 +1,36 @@
+# 系统配置文件
+# 使用 YAML 格式
+
+# 数据目录
+data:
+  papers_dir: "data/papers"
+  vector_db_dir: "data/vector_db"
+  notes_dir: "data/notes"
+
+# Embedding 配置
+embedder:
+  # 模型选择: bge-small-zh-v1.5 (快速) / bge-base-zh-v1.5 (更准)
+  model_name: "BAAI/bge-small-zh-v1.5"
+  device: "cuda"  # cpu 或 cuda (RTX 3050 Laptop GPU 已检测到)
+  batch_size: 32
+
+# PDF 解析配置
+parser:
+  # 文本块大小 (字符数)
+  chunk_size: 500
+  # 块重叠 (字符数)
+  chunk_overlap: 50
+
+# LLM 配置
+llm:
+  provider: "xiaomi"  # openai / anthropic / xiaomi
+  model: "mimo-v2.5-pro"
+  temperature: 0.7
+  max_tokens: 2000
+
+# 搜索配置
+search:
+  # 返回结果数量
+  top_k: 5
+  # 相似度阈值 (0-1)，降低阈值提高召回率
+  similarity_threshold: 0.35
